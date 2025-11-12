@@ -7,7 +7,7 @@ function ProductDetails() {
   const [produto, setProduto] = useState(null);
 
   useEffect(() => {
-    api.get(`/produtos/${id}`)
+    api.get(`/api/produtos/${id}`)
       .then(res => setProduto(res.data))
       .catch(err => console.error("Erro ao buscar produto:", err));
   }, [id]);

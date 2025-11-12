@@ -8,6 +8,7 @@ function ProductCard({ produto }) {
   const [imagem, setImagem] = useState(null);
   const { adicionarProduto } = useContext(CartContext);
 
+  
   useEffect(() => {
     axios
       .get(`https://pixabay.com/api/?key=53190458-475114e81b49351931cd79ca3&q=${encodeURIComponent(produto.nome)}&image_type=photo`)
@@ -26,41 +27,31 @@ function ProductCard({ produto }) {
 
   return (
     <div className="card">
-      <Link to={`/produto/${produto.id}`} style={{ textDecoration: "none", color: "inherit" }}>
-        {/* ✅ erro q não consigo resolver  */}
+      
+      <Link to={`/produto/${produto.id}`}>
+
         {imagem ? (
           <img
             src={imagem}
             alt={produto.nome}
-            style={{
-              width: "100%",
-              height: "200px",
-              objectFit: "cover"
-            }}
+          
           />
         ) : (
-          <div
-            style={{
-              width: "100%",
-              height: "200px",
-              backgroundColor: "#eee",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#888",
-              fontStyle: "italic"
-            }}
-          >
-            Imagem não disponível
-          </div>
-        )}
-
-        <h3>{produto.nome}</h3>
-        <p>{produto.descricao}</p>
-        <p><strong>R$ {produto.preco}</strong></p>
-      </Link>
-      <button onClick={() => adicionarProduto(produto)}>Adicionar ao carrinho</button>
+          
+          < div className="image-placeholder">
+        Imagem não disponível
     </div>
+  )
+}
+
+         <h3>{produto.nome}</h3>
+         <p>{produto.descricao}</p>
+
+<p><strong>R$ {produto.preco}</strong></p>
+           </Link >
+  
+  < button onClick = {() => adicionarProduto(produto)}> Adicionar ao carrinho</button >
+    </div >
   );
 }
 
