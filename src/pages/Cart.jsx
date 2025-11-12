@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext.jsx";
+import { Link } from "react-router-dom";
 
 function Cart() {
   const { carrinho, removerProduto, atualizarQuantidade } = useContext(CartContext);
@@ -27,7 +28,10 @@ function Cart() {
         ))
       )}
       <h3>Total: R$ {total.toFixed(2)}</h3>
-      <button disabled={carrinho.length === 0}>Finalizar Compra</button>
+
+      <Link to="/checkout">
+            <button disabled={carrinho.length === 0}>Ir para o Checkout</button>
+      </Link>
     </div>
   );
 }
