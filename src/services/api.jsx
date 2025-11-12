@@ -1,10 +1,21 @@
-import axios from 'axios';
+import Axios from "axios";
 
-const api = axios.create({
-  baseURL: 'http://localhost:8080/api', // caminho da API do trabalho anterior
-  headers:{
-    Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwYW1mcmVpdGFzQGdtYWlsLmNvbSIsInJvbGVzIjoiUk9MRV9BRE1JTiIsImlhdCI6MTc2MjgwMTQ2NiwiZXhwIjoxNzYyODg3ODY2fQ.by0QaFQdx1lcTEp-dXemkI0GvroZAhMSqh0pLyWb18Y"
-  }
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+
+const Api = Axios.create({
+  baseURL: API_BASE,
+  headers: {
+
+    "Content-Type": "application/json",
+  },
 });
 
-export default api;
+Api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export default Api;
