@@ -22,7 +22,6 @@ function App() {
             <Route path="/produto/:id" element={<ProductDetails />} />
             <Route path="/carrinho" element={<Cart />} />
             {/* Rotas futuras:
-            <Route path="/carrinho" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/login" element={<Login />} />
             */}
